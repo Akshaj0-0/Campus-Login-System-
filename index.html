@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+
+    <div id="app-container">
+        
+        <div id="login-section" class="glass-panel active-panel tilt-effect">
+            <h1 class="logo-text">Welcome to our Campus</h1>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active-tab" onclick="switchTab('student')">Student</button>
+                <button class="tab-btn" onclick="switchTab('faculty')">Faculty</button>
+            </div>
+
+            <div class="login-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="user-name" placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label>User ID</label>
+                    <input type="text" id="user-id" placeholder="Campus ID">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="user-pass" placeholder="Password">
+                </div>
+                
+                <p id="error-msg" class="error-text hidden"></p>
+                
+                <button onclick="attemptLogin()" class="btn login-submit-btn">
+                    Access Dashboard
+                </button>
+            </div>
+        </div>
+
+        <div id="student-dashboard" class="dashboard-container hidden">
+            <header class="glass-header">
+                <div class="header-brand">Student Dashboard</div>
+                <button onclick="logout()" class="btn outline-btn">Logout</button>
+            </header>
+            
+            <div class="dashboard-grid">
+                <div class="glass-card profile-card tilt-effect">
+                    <div class="card-header-accent student-accent"></div>
+                    <h3>My Profile</h3>
+                    <div class="profile-avatar" id="stu-avatar"></div>
+                    <div id="student-info" class="info-content"></div>
+                </div>
+                <div class="glass-card tilt-effect">
+                     <div class="card-header-accent student-accent"></div>
+                    <h3>Academic Performance</h3>
+                    <ul id="student-grades" class="data-list"></ul>
+                </div>
+                <div class="glass-card tilt-effect">
+                     <div class="card-header-accent student-accent"></div>
+                    <h3>Campus News</h3>
+                    <div class="news-item">
+                        <span class="date">Oct 24</span>
+                        <p>End semester exam schedule released.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="faculty-dashboard" class="dashboard-container hidden">
+             <header class="glass-header">
+                <div class="header-brand">Faculty Dashboard</div>
+                <button onclick="logout()" class="btn outline-btn">Logout</button>
+            </header>
+
+            <div class="dashboard-grid">
+                 <div class="glass-card profile-card tilt-effect">
+                    <div class="card-header-accent faculty-accent"></div>
+                    <h3>Faculty Profile</h3>
+                    <div class="profile-avatar faculty-avatar" id="fac-avatar"></div>
+                    <div id="faculty-info" class="info-content"></div>
+                </div>
+                <div class="glass-card tilt-effect">
+                    <div class="card-header-accent faculty-accent"></div>
+                    <h3>Today's Schedule</h3>
+                    <ul id="faculty-schedule" class="data-list schedule-list"></ul>
+                </div>
+                <div class="glass-card tilt-effect">
+                    <div class="card-header-accent faculty-accent"></div>
+                    <h3>Department Brief</h3>
+                     <div class="news-item">
+                        <span class="date">Priority</span>
+                        <p>Submit internal assessment marks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
